@@ -1,0 +1,15 @@
+# secrets
+.env
+.streamlit/secrets.toml
+service_account*.json
+*-key.json
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store

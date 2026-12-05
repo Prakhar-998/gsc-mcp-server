@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gsc-mcp-server"
+version = "0.2.0"
+description = "MCP server and Streamlit chat app that let LLMs query Google Search Console data"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Prakhar Jaiswal" }]
+requires-python = ">=3.9"
+dependencies = ["google-api-python-client>=2.100", "google-auth>=2.20"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2; python_version >= '3.10'"]
+app = ["streamlit>=1.36", "pandas>=2.0", "google-genai>=1.0"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+gsc-mcp = "gsc_mcp.server:main"
+
+[tool.setuptools]
+packages = ["gsc_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
