@@ -1,7 +1,7 @@
 # GSC MCP Server
 
 [![tests](https://github.com/Prakhar-998/gsc-mcp-server/actions/workflows/tests.yml/badge.svg)](https://github.com/Prakhar-998/gsc-mcp-server/actions/workflows/tests.yml)
-![python](https://img.shields.io/badge/python-3.9%2B-blue) ![MCP](https://img.shields.io/badge/MCP-server-8A2BE2) ![license](https://img.shields.io/badge/license-MIT-green)
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![MCP](https://img.shields.io/badge/MCP-server-8A2BE2) ![license](https://img.shields.io/badge/license-MIT-green)
 
 **Ask Google Search Console questions in plain English.** An [MCP](https://modelcontextprotocol.io)
 server that gives any MCP client (Claude Desktop, Claude Code, Cursor) live Search Console tools,
@@ -63,7 +63,7 @@ Design choices:
 
 ## Stack
 
-Python 3.9+ · MCP Python SDK (FastMCP) · Google Search Console API (`google-api-python-client`,
+Python 3.10+ · MCP Python SDK 1.x (FastMCP) · Google Search Console API (`google-api-python-client`,
 service account) · Streamlit · Gemini (`google-genai`, automatic function calling) · pandas · pytest ·
 GitHub Actions
 
