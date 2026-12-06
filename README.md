@@ -11,7 +11,7 @@ plus a Streamlit chat app on the same tools with Gemini function calling.
 > `compare_periods(dimension="page", days_ago=7, country="IND", page_contains="/blog/")` and answers
 > from real numbers.
 
-**Live demo** (generated data, no login): _link added after deploy_
+**Live demo** (generated data, no login): [gsc-mcp-server-prakhar998.streamlit.app](https://gsc-mcp-server-prakhar998.streamlit.app/)
 
 > Built originally for an in-house SEO team so non-technical people could query GSC without the UI
 > or exports. This public version runs on configuration and ships a demo data source.
