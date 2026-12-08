@@ -1,8 +1,8 @@
 """The tools, as plain functions: the MCP server and the Streamlit app both expose these.
 
-Docstrings and type hints are the tool schema the model sees, so keep them precise."""
-from __future__ import annotations
-
+Docstrings and type hints are the tool schema the model sees, so keep them precise.
+No `from __future__ import annotations` here: it turns the hints into strings, and the Gemini SDK then fails every
+call that has arguments."""
 import datetime as dt
 import logging
 from functools import lru_cache
