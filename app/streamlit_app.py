@@ -63,17 +63,20 @@ pass start_date and end_date. Answer briefly: the key numbers first, then one or
 Mention the date range you used."""
 
 
-def chat_client():
+def start_chat():
+    """(client, chat), or (None, None) without a key. Keep both: the SDK closes a client when it is
+    garbage-collected, and the chat alone doesn't keep it alive."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
-        return None
+        return None, None
     from google import genai
     from google.genai import types
     client = genai.Client(api_key=key)
-    return client.chats.create(
-        model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+    chat = client.chats.create(
+        model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         config=types.GenerateContentConfig(system_instruction=SYSTEM, tools=list(tools.TOOLS), temperature=0.2),
     )
+    return client, chat
 
 
 chat_tab, explore_tab = st.tabs(["💬 Chat", "📊 Explore"])
@@ -97,8 +100,8 @@ with explore_tab:
         st.dataframe(df, use_container_width=True, hide_index=True)
 
 with chat_tab:
-    if "chat" not in st.session_state:
-        st.session_state.chat = chat_client()
+    if "gemini_client" not in st.session_state:
+        st.session_state.gemini_client, st.session_state.chat = start_chat()
         st.session_state.messages = []
     if st.session_state.chat is None:
         st.warning("Set GEMINI_API_KEY to chat. The Explore tab works without it.")
